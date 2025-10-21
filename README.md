@@ -1,4 +1,4 @@
-## React, React Router Dom, Redux, Redux Thunks, Vitest, Testing Library, Typescript, Tailwind Template
+## React, React Router Dom, Redux, RTK Query, Vitest, Testing Library, Typescript, Tailwind Template
 
 <br>
 
