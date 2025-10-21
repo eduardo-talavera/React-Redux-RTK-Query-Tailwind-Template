@@ -1,16 +1,15 @@
-import { useDispatch } from "react-redux";
-import { deleteTodo } from "@/store/todos/todosThunks";
 import type { Todo } from "@/types/index";
-import type { AppDispatch } from "@/store/index";
 import { useNavigate } from "react-router-dom";
-import { toggleTodoLocal } from "@/store/todos/todosSlice";
+import { useToggleTodoMutation } from "@/api/todosApi";
+import { useDeleteTodoMutation } from "@/api/todosApi";
 
 interface Props {
   todo: Todo;
 }
 
 export const TodoItem = ({ todo }: Props) => {
-  const dispatch = useDispatch<AppDispatch>();
+  const [deleteTodo] = useDeleteTodoMutation();
+  const [toggleTodo] = useToggleTodoMutation();
   const navigate = useNavigate();
 
   return (
@@ -26,12 +25,12 @@ export const TodoItem = ({ todo }: Props) => {
       <div className="mt-5">
         <button
           className="cursor-pointer text-slate-500"
-          onClick={() => dispatch(toggleTodoLocal(todo.id))}
+          onClick={() => toggleTodo(todo.id)}
         >
           {todo.completed ? "Desmarcar" : "Completar"}
         </button>
         <button
-          onClick={() => dispatch(deleteTodo(todo.id))}
+          onClick={() => deleteTodo(todo.id)}
           className="text-red-500 hover:text-red-700 cursor-pointer ml-5"
         >
           Eliminar

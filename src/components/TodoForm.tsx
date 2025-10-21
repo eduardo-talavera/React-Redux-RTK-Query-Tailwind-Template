@@ -1,9 +1,7 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
-import { useDispatch } from 'react-redux';
-import { addTodo } from '@/store/todos/todosThunks';
-import type { AppDispatch } from '@/store/index';
 import type { Todo } from '@/types/index';
 import { toast } from 'react-toastify';
+import { useAddTodoMutation } from '@/api/todosApi';
 
 export const TodoForm = () => {
   const [todo, setTodo] = useState<Omit<Todo, 'id'>>({
@@ -11,7 +9,8 @@ export const TodoForm = () => {
     description: '',
     completed: false
   });
-  const dispatch = useDispatch<AppDispatch>();
+
+  const [addTodo] = useAddTodoMutation();
 
   const handleChange = ({ target: { name, value } }: ChangeEvent<HTMLInputElement>) => {
     setTodo({ ...todo, [name]:value })
@@ -22,7 +21,7 @@ export const TodoForm = () => {
     if (!todo.title.trim() || !todo.description.trim()) 
       return toast.error('El titulo y la descripción son obligatorios');
     
-    dispatch(addTodo(todo));
+    addTodo(todo);
     setTodo({
       title: '',
       description: '',
